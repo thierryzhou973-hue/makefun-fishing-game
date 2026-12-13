@@ -28,4 +28,6 @@ fish.splice(fish.indexOf(f),1);fish.push({x:Math.random()*880+40,y:340+Math.rand
 setInterval(()=>{if(hook&&!hook.fish&&hook.v>0){let f=fish.find(f=>Math.abs(f.x-hook.x)<36&&Math.abs(f.y-hook.y)<28);if(f){hook.fish=f;hook.v=-3}}},100);
 addEventListener('keydown',e=>{if(e.code=='Space'){e.preventDefault();cast()}if(e.key=='ArrowLeft')aim=Math.max(330,aim-24);if(e.key=='ArrowRight')aim=Math.min(920,aim+24);if(e.key=='r')hook=null});
 cv.onclick=e=>{aim=e.offsetX;cast()};draw();setTimeout(cast,600);
+// démo boutique : la journée a déjà rapporté
+setTimeout(()=>{land({k:kinds[2]});land({k:kinds[3]});land({k:kinds[1]});cast()},1800);
 </script></body></html>
